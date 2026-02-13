@@ -1,0 +1,6 @@
+name: agentreview
+runtime:
+  name: python
+  options:
+    virtualenv: ../venv
+description: AgentReview — Multi-Agent PR Reviewer infrastructure on AWS

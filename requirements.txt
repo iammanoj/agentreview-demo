@@ -1,0 +1,31 @@
+# Core
+anthropic>=0.42.0
+python-dotenv>=1.0.0
+
+# RAG
+llama-index>=0.11.0
+llama-index-llms-anthropic>=0.4.0
+llama-index-embeddings-huggingface>=0.3.0
+
+# Observability
+arize-phoenix>=5.0.0
+openinference-instrumentation-llama-index>=3.0.0
+opentelemetry-api>=1.20.0
+opentelemetry-sdk>=1.20.0
+
+# Feature Flags
+launchdarkly-server-sdk>=9.0.0
+
+# UI
+streamlit>=1.40.0
+
+# Infrastructure
+pulumi>=3.0.0
+pulumi-aws>=6.0.0
+
+# GitHub Integration
+PyGithub>=2.0.0
+requests>=2.31.0
+
+# Utilities
+pydantic>=2.0.0

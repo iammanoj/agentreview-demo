@@ -1,0 +1,134 @@
+[
+  {
+    "review_id": "HIST-001",
+    "pr_url": "https://github.com/acme/webapp/pull/142",
+    "language": "python",
+    "issues_found": [
+      {"category": "security", "severity": "critical", "title": "SQL injection in user search endpoint", "fix": "Replaced f-string query with parameterized query using ? placeholders"}
+    ],
+    "team_patterns": ["Always use parameterized queries", "Never use f-strings for SQL"],
+    "reviewer_comments": "Our standard is to use parameterized queries with ? placeholders for SQLite and %s for PostgreSQL. ORMs are preferred for complex queries.",
+    "timestamp": "2026-01-05T14:30:00Z"
+  },
+  {
+    "review_id": "HIST-002",
+    "pr_url": "https://github.com/acme/webapp/pull/156",
+    "language": "python",
+    "issues_found": [
+      {"category": "security", "severity": "critical", "title": "Hardcoded AWS credentials in config file", "fix": "Moved credentials to environment variables and .env file, added to .gitignore"}
+    ],
+    "team_patterns": ["All secrets must be in environment variables", "Use python-dotenv for local dev"],
+    "reviewer_comments": "We use environment variables for all secrets. Local dev uses .env files with python-dotenv. Production uses AWS Secrets Manager.",
+    "timestamp": "2026-01-08T10:15:00Z"
+  },
+  {
+    "review_id": "HIST-003",
+    "pr_url": "https://github.com/acme/webapp/pull/163",
+    "language": "python",
+    "issues_found": [
+      {"category": "bug", "severity": "high", "title": "Off-by-one error in date range calculation", "fix": "Changed range(start, end) to range(start, end + 1) to include the end date"}
+    ],
+    "team_patterns": ["Always include boundary tests for range operations", "Use inclusive ranges by default"],
+    "reviewer_comments": "Off-by-one errors are our most common bug. Always write boundary tests: empty input, single element, first page, last page.",
+    "timestamp": "2026-01-12T09:00:00Z"
+  },
+  {
+    "review_id": "HIST-004",
+    "pr_url": "https://github.com/acme/webapp/pull/171",
+    "language": "javascript",
+    "issues_found": [
+      {"category": "bug", "severity": "high", "title": "Missing await on async database call", "fix": "Added await keyword before the fetch call and the .json() call"}
+    ],
+    "team_patterns": ["Always await async functions", "Use ESLint no-floating-promises rule"],
+    "reviewer_comments": "Missing await is a recurring issue. We require the no-floating-promises ESLint rule. Every async call must be awaited or explicitly handled with .catch().",
+    "timestamp": "2026-01-15T16:45:00Z"
+  },
+  {
+    "review_id": "HIST-005",
+    "pr_url": "https://github.com/acme/webapp/pull/178",
+    "language": "python",
+    "issues_found": [
+      {"category": "performance", "severity": "medium", "title": "N+1 query loading user permissions", "fix": "Replaced loop of individual queries with a single JOIN query"}
+    ],
+    "team_patterns": ["Use JOINs instead of N+1 loops", "Batch database operations"],
+    "reviewer_comments": "N+1 queries are a performance red flag. Always use JOINs or subqueries to batch database access. For SQLite, a LEFT JOIN works well.",
+    "timestamp": "2026-01-18T11:30:00Z"
+  },
+  {
+    "review_id": "HIST-006",
+    "pr_url": "https://github.com/acme/webapp/pull/185",
+    "language": "javascript",
+    "issues_found": [
+      {"category": "performance", "severity": "medium", "title": "React component re-renders on every keystroke", "fix": "Wrapped validation in useCallback, debounced input handler, memoized error object"}
+    ],
+    "team_patterns": ["Use useCallback for event handlers", "Debounce expensive operations", "Memoize computed values with useMemo"],
+    "reviewer_comments": "For form components, always debounce validation (300ms minimum). Use useCallback for handlers passed to child components. Inline style objects cause re-renders — use className instead.",
+    "timestamp": "2026-01-22T13:00:00Z"
+  },
+  {
+    "review_id": "HIST-007",
+    "pr_url": "https://github.com/acme/webapp/pull/192",
+    "language": "python",
+    "issues_found": [
+      {"category": "style", "severity": "low", "title": "camelCase function names in Python module", "fix": "Renamed all functions to snake_case per PEP 8"}
+    ],
+    "team_patterns": ["Follow PEP 8 for Python", "snake_case for functions and variables", "PascalCase for classes only"],
+    "reviewer_comments": "We strictly follow PEP 8. All Python functions and variables must be snake_case. Classes are PascalCase. Constants are UPPER_SNAKE_CASE.",
+    "timestamp": "2026-01-25T08:00:00Z"
+  },
+  {
+    "review_id": "HIST-008",
+    "pr_url": "https://github.com/acme/webapp/pull/198",
+    "language": "javascript",
+    "issues_found": [
+      {"category": "style", "severity": "low", "title": "Unused imports bloating bundle size", "fix": "Removed all unused imports, ran tree-shaking analysis"}
+    ],
+    "team_patterns": ["Remove unused imports before PR", "Run eslint --fix before committing"],
+    "reviewer_comments": "Unused imports add to bundle size and cognitive load. Run 'eslint --fix' before opening a PR. Configure your editor for auto-import removal.",
+    "timestamp": "2026-01-28T15:30:00Z"
+  },
+  {
+    "review_id": "HIST-009",
+    "pr_url": "https://github.com/acme/webapp/pull/205",
+    "language": "python",
+    "issues_found": [
+      {"category": "security", "severity": "critical", "title": "Using MD5 for password hashing", "fix": "Replaced MD5 with bcrypt using appropriate work factor"}
+    ],
+    "team_patterns": ["Use bcrypt for password hashing", "Never use MD5 or SHA for passwords", "Work factor >= 12"],
+    "reviewer_comments": "MD5 is cryptographically broken for password hashing. We use bcrypt with a work factor of 12. For new projects, consider argon2id.",
+    "timestamp": "2026-02-01T10:00:00Z"
+  },
+  {
+    "review_id": "HIST-010",
+    "pr_url": "https://github.com/acme/webapp/pull/210",
+    "language": "python",
+    "issues_found": [
+      {"category": "bug", "severity": "high", "title": "Connection leak in database helper", "fix": "Added context manager (with statement) for database connections"}
+    ],
+    "team_patterns": ["Always use context managers for resources", "Never manually manage connection lifecycle"],
+    "reviewer_comments": "Database connections must use context managers (with statement) to ensure cleanup on exceptions. This prevents connection pool exhaustion under load.",
+    "timestamp": "2026-02-03T14:00:00Z"
+  },
+  {
+    "review_id": "HIST-011",
+    "pr_url": "https://github.com/acme/webapp/pull/215",
+    "language": "javascript",
+    "issues_found": [
+      {"category": "bug", "severity": "high", "title": "Error swallowed in catch block with only console.log", "fix": "Added proper error propagation — re-throw or return error response with details"}
+    ],
+    "team_patterns": ["Never swallow errors with just console.log", "Always propagate or handle errors meaningfully"],
+    "reviewer_comments": "catch blocks must either re-throw, return an error response with useful context, or log with a structured logger. console.log alone loses the error.",
+    "timestamp": "2026-02-05T09:30:00Z"
+  },
+  {
+    "review_id": "HIST-012",
+    "pr_url": "https://github.com/acme/webapp/pull/220",
+    "language": "python",
+    "issues_found": [
+      {"category": "performance", "severity": "medium", "title": "String concatenation in loop", "fix": "Used list append + join pattern instead of += in loop"}
+    ],
+    "team_patterns": ["Use list + join for string building", "Avoid += in loops for strings"],
+    "reviewer_comments": "String concatenation with += in a loop is O(n^2) in Python. Use a list to collect parts and join at the end.",
+    "timestamp": "2026-02-07T11:00:00Z"
+  }
+]
